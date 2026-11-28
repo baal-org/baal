@@ -1,0 +1,57 @@
+name: Hypothesis
+description: Pre-register a hypothesis for the experiment agent to test.
+title: "[H] "
+labels: ["hypothesis"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        State the claim and the bar **before** any run. The agent claims this issue only after it gets the `approved` label.
+        Edits to the success bar after the agent claims the issue are flagged in the verdict.
+        Search closed issues first: the idea may already have a verdict.
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis
+      description: One falsifiable claim. What change, and what effect do you expect?
+      placeholder: Mosaic augmentation improves detection of partially occluded badges.
+    validations:
+      required: true
+  - type: input
+    id: metric
+    attributes:
+      label: Metric and slice
+      description: The metric, and the evaluation slice it is measured on.
+      placeholder: mAP@0.5 on val/occluded
+    validations:
+      required: true
+  - type: textarea
+    id: success_bar
+    attributes:
+      label: Success bar
+      description: The result that counts as confirmed. Include the comparison and the number of seeds.
+      placeholder: ">= +1.5 pts over the baseline, mean of 3 seeds, every seed above baseline"
+    validations:
+      required: true
+  - type: input
+    id: baseline
+    attributes:
+      label: Baseline
+      description: Optional. The run, branch or config to compare against. Defaults to the main branch's default config.
+    validations:
+      required: false
+  - type: input
+    id: budget_hours
+    attributes:
+      label: Budget (experiment-hours)
+      description: Optional. Total run time allowed across all runs. Defaults to RESEARCH.md's default_budget_hours (48).
+      placeholder: "48"
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional. Pointers, prior issues, things the agent should not try.
+    validations:
+      required: false
