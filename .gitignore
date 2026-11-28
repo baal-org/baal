@@ -108,3 +108,6 @@ venv.bak/
 
 # vscode
 .vscode/
+
+# Shared datasets for hypothesis experiments (RESEARCH.md data_dir)
+/data/

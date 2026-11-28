@@ -27,6 +27,8 @@ wandb_entity: baal-org
 # Total run time per issue, in hours. An issue can lower or raise it.
 default_budget_hours: 48
 seeds: 3
+# Datasets shared by every experiment ({data}, $HYPOTHESIS_DATA_DIR). Relative to this checkout; git-ignored.
+data_dir: data/shared
 ---
 
 # How to run experiments in baal
@@ -70,8 +72,9 @@ epochs. If the issue gives no baseline run, run the baseline yourself within the
 
 - One GPU (RTX 5070 Ti). A full VGG16/CIFAR-10 curve takes hours. Smoke-test with
   `--iterations 2 --learning_epoch 1` before launching full runs, and count that time against the budget.
-- The CIFAR-10 script downloads data into the current directory. Point it at a shared data
-  directory instead of downloading into every worktree.
+- Datasets live in the shared directory `{data}` (`$HYPOTHESIS_DATA_DIR` in scripts), e.g.
+  `--data_dir {data}/mnist`. The example scripts download into the current directory or `/tmp`
+  by default, so always pass the shared directory instead of downloading into the worktree.
 - The experiment scripts do not log to Weights & Biases yet. Until they do, save each run's records
   as JSON next to the run and link them in the report.
 - Library changes go in `baal/active/heuristics/` or `baal/bayesian/`. `baal/experiments/` (the
